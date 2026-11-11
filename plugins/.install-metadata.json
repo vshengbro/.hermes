@@ -1,0 +1,14 @@
+{
+  "hindsight": {
+    "catalog": {
+      "name": "hindsight",
+      "pin": "d952b6e655fccab4581ee0722b51c5f103873d12",
+      "repo": "https://github.com/vectorize-io/hindsight",
+      "sha": "d952b6e655fccab4581ee0722b51c5f103873d12",
+      "tier": "community"
+    },
+    "pinned": true,
+    "revision": "d952b6e655fccab4581ee0722b51c5f103873d12",
+    "source": "https://github.com/vectorize-io/hindsight#hindsight-integrations/hermes"
+  }
+}

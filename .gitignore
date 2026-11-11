@@ -1,0 +1,38 @@
+# Credentials — never commit these
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.toml
+.netrc
+
+# Runtime state
+state.db
+state.db-wal
+state.db-shm
+*.sqlite
+*.sqlite3
+*.db
+*.pid
+*.sock
+logs/
+sessions/
+cache/
+output/
+state/
+runtime/
+
+# Generated caches
+__pycache__/
+*.pyc
+node_modules/
+venv/
+.venv/
+.hub/
+.curator_backups/
+*.tmp
+.DS_Store

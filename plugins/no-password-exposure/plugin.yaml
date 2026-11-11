@@ -1,0 +1,8 @@
+name: no-password-exposure
+version: 1.0.0
+description: "Redacts password values, card numbers and OTP codes that leak into browser tool results when real-profile browsing is on. Blocks obvious exfiltration attempts. Does not stop the agent acting AS you — the cookies are still in the session."
+author: local
+kind: standalone
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call

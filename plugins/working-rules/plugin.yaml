@@ -1,0 +1,7 @@
+name: working-rules
+version: "1.0.0"
+description: "Adds a compact, always-on set of working rules to the system prompt: do the task once, do not repeat a call whose result you already have, load a skill only when it is squarely the task's subject, and report what was verified. Cuts wasted tool calls and redundant re-verification without weakening the finish-the-job and never-fabricate guarantees."
+author: local
+kind: standalone
+provides_hooks:
+  - system_prompt_section

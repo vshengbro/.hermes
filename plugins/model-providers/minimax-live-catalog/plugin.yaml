@@ -1,0 +1,5 @@
+name: minimax-live-catalog
+kind: model-provider
+version: 1.0.0
+description: MiniMax profiles with a working live models endpoint (/anthropic/v1/models)
+author: local
