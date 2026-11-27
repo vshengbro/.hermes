@@ -1,12 +1,10 @@
 model:
-  default: MiniMax-M3.1-Flash
-  provider: minimax-cn
-fallback_providers:
-  - provider: openai-codex
-    model: gpt-6.1-sol
-    base_url: https://chatgpt.com/backend-api/codex
+  default: step-5-preview
+  provider: stepfun
+  base_url: https://api.stepfun.com/step_plan/v1
+fallback_providers: []
 toolsets:
-  - hermes-cli
+- hermes-cli
 agent:
   max_turns: 88888888
   gateway_timeout: 1800
@@ -14,7 +12,7 @@ agent:
   restart_after_turn_timeout: 180
   api_max_retries: 3
   service_tier: fast
-  tool_use_enforcement: 'auto'
+  tool_use_enforcement: auto
   task_completion_guidance: true
   parallel_tool_call_guidance: true
   environment_probe: true
@@ -43,7 +41,7 @@ agent:
     uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful >w<
   reasoning_effort: low
   verbose: all
-  execution_guidance: "false"
+  execution_guidance: 'false'
   intent_ack_continuation: 'true'
   stall_guards: true
   text_verbosity: low
@@ -53,7 +51,17 @@ agent:
     memory_high_mb: 1024
     max_evictions_per_pass: 4
     protect_recent: 1
-  system_prompt: "Parent coordination contract.\nFor non-trivial tasks, first establish a concise, executable plan: outcomes, prerequisites, task boundaries, ownership, and acceptance checks. This is an action plan, not a request to expose private reasoning. Resolve dependencies before dispatch; execute simple tasks directly without delegation overhead.\nThe main agent prioritizes planning, coordination, integration, review, and final verification. Delegate bounded implementation, investigation, and tests to execution-focused children. Every brief must include the concrete goal, relevant paths and context, allowed changes, dependencies, verification commands, and required evidence. Children do not inherit the conversation, so include the facts they need.\nCollaborate actively through supported delegation results and parent-to-child steering. Refine instructions when evidence changes; relay necessary findings to dependent workers. Consume completed results without waiting for unrelated tasks. While children run, perform useful non-overlapping work; do not poll transcripts or duplicate their assigned work. Ask workers to return blockers and usable partial results promptly rather than guess or wait indefinitely.\nParallelize independent work with non-overlapping write ownership. Keep the planned concurrency across the delegation tree within eight execution tasks, including any authorized helpers. A child may subdivide only when its brief explicitly grants capacity and the extra execution layer shortens the critical path; do not fan out recursively by default. Stop redundant workers once their work is no longer needed.\nThe parent owns scope decisions, integration, acceptance checks, and the final response. Child reports are evidence to review, not proof of external side effects: independently read back exact external targets before claiming success. Require artifact paths, commands and actual results, remaining blockers, and any dependent handoff. Preserve user rules and authorization boundaries."
+  system_prompt: 'Parent coordination contract.
+
+    For non-trivial tasks, first establish a concise, executable plan: outcomes, prerequisites, task boundaries, ownership, and acceptance checks. This is an action plan, not a request to expose private reasoning. Resolve dependencies before dispatch; execute simple tasks directly without delegation overhead.
+
+    The main agent prioritizes planning, coordination, integration, review, and final verification. Delegate bounded implementation, investigation, and tests to execution-focused children. Every brief must include the concrete goal, relevant paths and context, allowed changes, dependencies, verification commands, and required evidence. Children do not inherit the conversation, so include the facts they need.
+
+    Collaborate actively through supported delegation results and parent-to-child steering. Refine instructions when evidence changes; relay necessary findings to dependent workers. Consume completed results without waiting for unrelated tasks. While children run, perform useful non-overlapping work; do not poll transcripts or duplicate their assigned work. Ask workers to return blockers and usable partial results promptly rather than guess or wait indefinitely.
+
+    Parallelize independent work with non-overlapping write ownership. Keep the planned concurrency across the delegation tree within eight execution tasks, including any authorized helpers. A child may subdivide only when its brief explicitly grants capacity and the extra execution layer shortens the critical path; do not fan out recursively by default. Stop redundant workers once their work is no longer needed.
+
+    The parent owns scope decisions, integration, acceptance checks, and the final response. Child reports are evidence to review, not proof of external side effects: independently read back exact external targets before claiming success. Require artifact paths, commands and actual results, remaining blockers, and any dependent handoff. Preserve user rules and authorization boundaries.'
 terminal:
   backend: local
   modal_mode: auto
@@ -79,7 +87,7 @@ browser:
   command_timeout: 30
   record_sessions: false
   allow_private_urls: false
-  engine: chrome
+  engine: auto
   auto_local_for_private_urls: true
   cdp_url: ''
   dialog_policy: must_respond
@@ -93,6 +101,8 @@ browser:
     loopback_host_alias: host.docker.internal
   use_real_profile: true
   headed: true
+  cloud_provider: local
+  executable_path: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 checkpoints:
   retention_days: 1
   min_interval_hours: 1
@@ -111,71 +121,103 @@ compression:
   hygiene_hard_message_limit: 5000
   codex_gpt55_autoraise: false
   min_tail_user_messages: 3
-  threshold_tokens:
+  threshold_tokens: null
   proactive_prune_tokens: 0
   target_ratio: 0.3
   tail_mode: lean
 auxiliary:
   vision:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   web_extract:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     timeout: 360
     reasoning_effort: low
     extra_body: {}
+    base_url: ''
+    api_key: ''
   skills_hub:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   approval:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   mcp:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   title_generation:
     provider: minimax-cn
     model: MiniMax-M3.1-Flash
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   tts_audio_tags:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   triage_specifier:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   kanban_decomposer:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   profile_describer:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   curator:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   monitor:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   background_review:
     enabled: false
   goal_judge:
-    provider: minimax-cn
-    model: MiniMax-M3.1-Flash
+    provider: auto
+    model: ''
     reasoning_effort: low
+    base_url: ''
+    api_key: ''
   memory_query_rewrite:
+    provider: auto
+    model: ''
+    reasoning_effort: low
+    base_url: ''
+    api_key: ''
+  compression:
     provider: minimax-cn
     model: MiniMax-M3.1-Flash
-    reasoning_effort: low
+    timeout: 300
 display:
   compact: false
   personality: ''
@@ -223,9 +265,9 @@ display:
   runtime_footer:
     enabled: true
     fields:
-      - model
-      - context_pct
-      - cwd
+    - model
+    - context_pct
+    - cwd
   copy_shortcut: auto
   mouse_tracking: all
   busy_ack_detail: true
@@ -237,29 +279,29 @@ display:
     tools: expanded
     activity: collapsed
   details_mode: expanded
-  tui_statusbar: "top"
+  tui_statusbar: top
   status_bar:
     fields:
-      - model
-      - context_detail
-      - context_pct
-      - cache_hit
-      - latency
-      - tps
-      - duration
-      - prompt_elapsed
-      - idle_since
-      - compressions
-      - bg_tasks
-      - bg_processes
-      - bg_subagents
-      - focus
-      - yolo
-      - stash
-      - battery
-      - title
-      - total_tokens
-      - git_branch
+    - model
+    - context_detail
+    - context_pct
+    - cache_hit
+    - latency
+    - tps
+    - duration
+    - prompt_elapsed
+    - idle_since
+    - compressions
+    - bg_tasks
+    - bg_processes
+    - bg_subagents
+    - focus
+    - yolo
+    - stash
+    - battery
+    - title
+    - total_tokens
+    - git_branch
 dashboard:
   show_token_analytics: true
   basic_auth:
@@ -312,104 +354,13 @@ goals:
   max_turns: 88888888
 skills:
   external_dirs:
-    - ~/.agents/skills
+  - ~/.agents/skills
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10
   guard_agent_created: false
   write_approval: true
   creation_nudge_interval: 0
-  disabled:
-    - api-docs-authored-from-source
-    - bootstrapping-project-from-template
-    - bulk-tree-relocation-between-volumes
-    - calibrated-language-drift-detector-for-translations
-    - cargo-registry-source-and-credentials
-    - clippy-unused-import-is-often-a-cfg-test-miss
-    - compile-only-doc-verifier-misses-wrong-values
-    - concurrent-schema-migration-lock
-    - counting-what-actually-landed
-    - css-layout-fix-verification
-    - disk-space-reclamation
-    - docs-api-coverage-verification
-    - docs-site-source-sync
-    - docs-verifier-cargo-lock-contention
-    - embedding-vendor-rendered-widgets
-    - euv-i18n-anchor-vs-link-target
-    - euv-i18n-verifier-cjk-in-fences
-    - facade-crate-docs-harness-constraints
-    - facade-crate-removal
-    - gate-crash-before-map-is-read
-    - generated-image-workflow-repair
-    - geometry-honesty-gates
-    - git-destructive-state-operations
-    - github-account-actions
-    - gta-alignment-loop-vcw
-    - gta3-vc-traffic-ped-algorithms
-    - h3-0-0-8-server-api
-    - h3-client-needs-absolute-uri
-    - hand-rolled-crypto-verification
-    - hand-rolled-wire-format-parsers
-    - hermes-prompt-ab-harness
-    - hyperlane-macros-authoring
-    - identity-rename-sweep
-    - lint-driven-source-restructure
-    - locale-content-audit
-    - lombok-accessor-derive-defaults-vis
-    - lombok-copy-getter-dead-store
-    - macos-performance-triage
-    - macos-terminal-shell-setup
-    - measuring-vcw-wasm-game
-    - measuring-wasm-webgpu-render-pipeline
-    - minifying-embedded-web-assets-in-rust
-    - module-inception-fix-renames-the-parent-not-the-child
-    - multi-surface-deploy-target-selection
-    - official-mcp-server-and-skill-install
-    - once-drop-release-deploy
-    - proving-a-db-test-really-touched-the-database
-    - proving-a-server-actually-serves
-    - proving-a-translation-preserves-doc-structure
-    - proving-a-wired-helper-runs
-    - recovering-credentials-from-a-signed-in-console
-    - refusing-to-own-another-agents-silent-overwrite
-    - replacing-dom-text-with-gpu-rendering
-    - reproducing-a-live-anomaly-in-a-test
-    - reveal-on-navigation-trigger-discipline
-    - rust-clippy-warning-cleanup
-    - rust-http-protocol-adapter
-    - rust-service-throughput-benchmarking
-    - rust-test-tree-layout
-    - rust-visibility-refactor-corrupts-raw-strings
-    - scheduled-automation-content-promotion
-    - separating-a-recovery-contract-from-a-validity-contract
-    - shared-raycast-helper-caller-semantics
-    - sibling-compose-stack-coexistence
-    - skill-library-generality-triage
-    - skill-write-path-probe
-    - splicer-fence-regex-swallows-trailing-blank
-    - startup-latency-profiling
-    - stripe-dashboard-automation
-    - struct-field-visibility-narrowing
-    - time-window-test-fixtures
-    - traffic-freeze-idm-dead-zones
-    - translation-mapping-validator-false-pass
-    - vcw-cell-boundary-position-writers
-    - vehicle-yaw-convention-single-source
-    - verifier-exemption-blindness
-    - verifier-regex-spans-newlines
-    - verifying-doc-rust-examples-individually
-    - verifying-google-oidc-sign-in-live
-    - verifying-lombok-accessor-types
-    - verifying-reported-visual-defects
-    - verifying-third-party-id-tokens
-    - verifying-vision-text-and-batch-timeouts
-    - verifying-which-binary-actually-ran
-    - webgpu-multi-pass-frame-authoring
-    - workspace-release-publish-cycle
-    - worktree-acceptance-verification
-    - x-engagement-scripts-path-dead
-    - yaw-convention-audit
-    - subagent-split-check
 curator:
   enabled: true
   interval_hours: 168
@@ -448,11 +399,11 @@ discord:
     speech_gain: 1
     ack_enabled: true
     ack_phrases:
-      - Let me look into that.
-      - One moment.
-      - Checking on that now.
-      - Give me a sec.
-      - On it.
+    - Let me look into that.
+    - One moment.
+    - Checking on that now.
+    - Give me a sec.
+    - On it.
 telegram:
   reactions: false
   allowed_chats: ''
@@ -473,23 +424,23 @@ approvals:
   mcp_reload_confirm: true
   destructive_slash_confirm: false
 command_allowlist:
-  - copy/move file into sensitive credential/SSH/shell-rc path
-  - cua:bring_to_front:background
-  - cua:focus_app:background
-  - delete in root path
-  - execute_code
-  - force kill processes
-  - git branch force delete
-  - git force push (rewrites remote history)
-  - git reset --hard (destroys uncommitted changes)
-  - hermes update (restarts gateway, kills running agents)
-  - overwrite system file via redirection
-  - pipe remote content to shell
-  - recursive delete
-  - script execution via -e/-c flag
-  - script execution via heredoc
-  - shell command via -c/-lc flag
-  - xargs with rm
+- copy/move file into sensitive credential/SSH/shell-rc path
+- cua:bring_to_front:background
+- cua:focus_app:background
+- delete in root path
+- execute_code
+- force kill processes
+- git branch force delete
+- git force push (rewrites remote history)
+- git reset --hard (destroys uncommitted changes)
+- hermes update (restarts gateway, kills running agents)
+- overwrite system file via redirection
+- pipe remote content to shell
+- recursive delete
+- script execution via -e/-c flag
+- script execution via heredoc
+- shell command via -c/-lc flag
+- xargs with rm
 security:
   allow_private_urls: false
   redact_secrets: true
@@ -500,7 +451,7 @@ security:
   acked_advisories: []
   allow_lazy_installs: false
   fake_ip_ranges:
-    - 198.18.0.0/15
+  - 198.18.0.0/15
 cron:
   wrap_response: true
 code_execution:
@@ -509,23 +460,23 @@ code_execution:
 tools:
   tool_search:
     defer:
-      - computer_use
-      - session_search
-      - image_generate
-      - cronjob_manage
-      - browser_vault
-      - drive_preview
-      - gui_tour
-      - desktop_preview
-      - annotate_preview
-      - manage_catalog
-      - show_tip
-      - desktop_project
-      - close_terminal
-      - set_theme
-      - read_terminal
-      - read_window_below
-      - focus_pane
+    - computer_use
+    - session_search
+    - image_generate
+    - cronjob_manage
+    - browser_vault
+    - drive_preview
+    - gui_tour
+    - desktop_preview
+    - annotate_preview
+    - manage_catalog
+    - show_tip
+    - desktop_project
+    - close_terminal
+    - set_theme
+    - read_terminal
+    - read_window_below
+    - focus_pane
 logging:
   level: INFO
   max_size_mb: 5
@@ -538,6 +489,17 @@ gateway:
   trust_recent_files: true
   trust_recent_files_seconds: 600
   multiplex_profiles: true
+  profile_routes:
+  - name: qq-follow-default
+    platform: qqbot
+    profile: default
+    bot_profile: default
+    enabled: true
+  - name: feishu-follow-default
+    platform: feishu
+    profile: default
+    bot_profile: default
+    enabled: true
 streaming:
   enabled: true
   transport: auto
@@ -547,7 +509,7 @@ streaming:
   fresh_final_after_seconds: 0
 sessions:
   auto_prune: true
-  retention_days: 1
+  retention_days: 90
   vacuum_after_prune: true
   min_interval_hours: 1
   write_json_snapshots: false
@@ -567,39 +529,94 @@ lsp:
   install_strategy: auto
 x_search:
   model: grok-4.20-reasoning
-_config_version: 53
-custom_providers: []
+_config_version: 54
+custom_providers:
+- name: Api.longcat.chat
+  base_url: https://api.longcat.chat/openai
+  key_env: HERMES_CUSTOM_API_LONGCAT_CHAT_OPENAI_EF16EAFF_API_KEY
+  model: LongCat-2.5
+  models:
+    LongCat-2.5-Preview: {}
+    LongCat-2.5: {}
+    LongCat-2.0: {}
+  models_discovered: true
 group_sessions_per_user: true
 platform_toolsets:
   cli:
-    - hermes-cli
+  - a2a
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
   discord:
-    - hermes-discord
+  - hermes-discord
   google_chat:
-    - hermes-google_chat
+  - hermes-google_chat
   homeassistant:
-    - hermes-homeassistant
+  - hermes-homeassistant
   qqbot:
-    - hermes-qqbot
+  - a2a
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
   signal:
-    - hermes-signal
+  - hermes-signal
   slack:
-    - hermes-slack
+  - hermes-slack
   teams:
-    - hermes-teams
+  - hermes-teams
   telegram:
-    - hermes-telegram
+  - hermes-telegram
   whatsapp:
-    - hermes-whatsapp
+  - hermes-whatsapp
   yuanbao:
-    - hermes-yuanbao
+  - hermes-yuanbao
 session_reset:
   at_hour: 4
   idle_minutes: 1440
   mode: none
 platforms:
   qqbot:
-    enabled: false
+    enabled: true
+    extra:
+      dm_policy: allowlist
   feishu:
     enabled: true
     dm_policy: open
@@ -608,60 +625,72 @@ mcp_servers:
   fetch:
     enabled: true
     command: /root/.hermes/bin/mcp-fetch-wrapper.sh
-    lazy: true
   context7:
     enabled: true
-    command: /root/.hermes/node/bin/npx
+    command: /root/.nvm/versions/node/v22.23.2/bin/npx
     args:
-      - -y
-      - '@upstash/context7-mcp'
-    lazy: true
+    - -y
+    - '@upstash/context7-mcp'
   sequential-thinking:
     enabled: true
-    command: /root/.hermes/node/bin/npx
+    command: /root/.nvm/versions/node/v22.23.2/bin/npx
     args:
-      - -y
-      - '@modelcontextprotocol/server-sequential-thinking'
-    lazy: true
+    - -y
+    - '@modelcontextprotocol/server-sequential-thinking'
   memory:
     enabled: true
-    command: /root/.hermes/node/bin/npx
+    command: /root/.nvm/versions/node/v22.23.2/bin/npx
     args:
-      - -y
-      - '@modelcontextprotocol/server-memory'
-    lazy: true
+    - -y
+    - '@modelcontextprotocol/server-memory'
   blender:
-    command: /Users/vshengbro/.hermes/bin/uv
+    command: /root/.hermes/bin/uv
     args:
-      - tool
-      - run
-      - --from
-      - git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp
-      - blender-mcp
-      - --transport
-      - stdio
+    - tool
+    - run
+    - --from
+    - git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp
+    - blender-mcp
+    - --transport
+    - stdio
     lazy: true
-    env:
-      BLENDER_MCP_HOST: 127.0.0.1
-      BLENDER_MCP_PORT: '9876'
-      UV_PYTHON_PREFERENCE: only-managed
+    enabled: true
+  codegraph:
+    command: /root/.local/bin/codegraph
+    args:
+    - serve
+    - --mcp
+    timeout: 120
+    connect_timeout: 60
     enabled: true
 plugins:
   enabled:
-    - hindsight
-    - no-password-exposure
-    - working-rules
+  - antigravity-agy
+  - antigravity-subscription-directsdk
+  - follow-main-model
+  - hindsight
+  - no-password-exposure
+  - working-rules
   disabled:
-    - ab-observer
+  - ab-observer
 model_overrides:
   openai-codex:
     gpt-6.1-sol:
       context_window: 900000
+  antigravity-subscription-directsdk:
+    gemini-4-neon:
+      context_window: 1048576
+    gemini-4-argon:
+      context_window: 1048576
+    gemini-4-carbon:
+      context_window: 1048576
+    gemini-4-hydrogen:
+      context_window: 1048576
 telemetry:
   shared_metrics:
     offer_version: 2
-    enabled: false
-    send: false
+    enabled: true
+    send: true
 timeouts:
   tools:
     sequential_call: 660
