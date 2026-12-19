@@ -1,0 +1,29 @@
+# Sanitized reference for the active Hermes setup.
+# Copy selected keys into your local config.yaml; never put credentials here.
+model:
+  default: gpt-6-luna
+  provider: openai-api
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  provider: '' # Built-in memory only; no external provider.
+
+agent:
+  max_turns: 90
+  tool_use_enforcement: auto
+
+approvals:
+  mode: manual
+
+security:
+  redact_secrets: true
+  allow_private_urls: false
+  allow_lazy_installs: false
+
+browser:
+  use_real_profile: false
+  headed: false
+
+# Messaging profiles intentionally omitted: they contain per-account identifiers,
+# access policies, private prompts, and machine-specific configuration.

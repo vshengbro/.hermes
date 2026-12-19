@@ -1,8 +1,16 @@
-# Credentials — never commit these
+# Actual Hermes configs and profile-specific credentials/data
+config.yaml
+profiles/*/config.yaml
+profiles/*/.env
+profiles/*/auth.json
+profiles/*/hindsight/config.json
+hindsight/config.json
 .env
 .env.*
 !.env.example
 auth.json
+
+# Credentials — never commit these
 *.pem
 *.key
 *.p12
