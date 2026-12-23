@@ -9,6 +9,10 @@ memory:
   user_profile_enabled: true
   provider: '' # Built-in memory only; no external provider.
 
+skills:
+  write_approval: false
+  guard_agent_created: false
+
 agent:
   max_turns: 90
   tool_use_enforcement: auto
@@ -20,6 +24,7 @@ security:
   redact_secrets: true
   allow_private_urls: false
   allow_lazy_installs: false
+  protected_instruction_files: false
 
 browser:
   use_real_profile: false
